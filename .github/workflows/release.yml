@@ -1,0 +1,48 @@
+name: Publish Aeris
+on:
+  push:
+    branches: [main]
+    paths: [version.txt, Aeris.exe, Aeris.exe.sig]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: aeris-release
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify publisher and version without running the browser
+        shell: pwsh
+        run: |
+          $rsa = [Security.Cryptography.RSA]::Create()
+          $rsa.ImportFromPem(@'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwBihH3UR6Y9+NMSorbF6
+          80hDsANx1dGYqA96Khxg2fekElZdNwFZOLrfODAFzeNkyJJXx5B+WVOIT5pSsHLD
+          p7cUFxIVHCjbcfSNAa9RRGxtMj0IalnQgclkSDwWsly0C7bCFS7taFydth714GDs
+          Sz7HD84Izn8PlfYEQ3ZYeA8s+wAFjl4VNpfTMgz/ESn/X7ScTfl9TmX9WZ1mMPeg
+          LDzZ3X1jzthniNSJ5Rl1VfHNg5yW0A4JjAjqCVbKFxeCz7EBELf9/L7LVVDMPrh0
+          qxiJ8iGBvLmjGtIlbTgke6UtG1vY3p4WUms24OcgCiAyFrucIQpfsQ58jjHsvfs3
+          +fMhmD101LDmNb9C9vARLza7JZOlxfPRZcb/SMxyKYhdZobkcbQnaXmHYini06yL
+          TiPy6BpXl0XFzUTNFvsc94n5MI6TCXsFj1euei7ByTTwMO6eyH3tAJ0cAtbJR9IL
+          f/q5pgpHPreufEPdN7OoLg4qRzxWeWBUXbKIphRfILQJAgMBAAE=
+          -----END PUBLIC KEY-----
+          '@)
+          $exe = (Resolve-Path Aeris.exe).Path
+          $sig = [IO.File]::ReadAllBytes("$exe.sig")
+          if (!$rsa.VerifyData([IO.File]::ReadAllBytes($exe), $sig, [Security.Cryptography.HashAlgorithmName]::SHA256, [Security.Cryptography.RSASignaturePadding]::Pss)) { throw 'Signature mismatch' }
+          $version = [Reflection.AssemblyName]::GetAssemblyName($exe).Version.ToString()
+          if ((Get-Content version.txt -Raw).Trim() -cne $version) { throw 'Version mismatch' }
+          "VERSION=$version" >> $env:GITHUB_ENV
+      - name: Publish Windows x64 download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          sha256sum Aeris.exe > SHA256SUMS.txt
+          gh release create "v$VERSION" Aeris.exe Aeris.exe.sig version.txt SHA256SUMS.txt --target "$GITHUB_SHA" --title "Aeris $VERSION" --notes "Download **Aeris.exe** for Windows x64 with Microsoft Edge WebView2. Keep the same file. Aeris checks GitHub on startup and loads verified updates on restart. The detached update signature is separate from Windows Authenticode."
