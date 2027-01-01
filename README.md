@@ -10,7 +10,9 @@ Save the executable somewhere you can keep it and open it to start browsing. You
 
 ## Updates
 
-Keep opening the same file. At startup, Aeris checks GitHub Releases in the background. It verifies the publisher signature and the version before using a new build on the next launch. Older local-only builds need a one-time download from this page.
+Public Windows builds check GitHub Releases when you open Aeris. Keep using the same shortcut. Aeris verifies the update signature and version before it runs a newer build. If the check finishes while you're browsing, close Aeris and reopen it to use the update.
+
+If you have **Aeris Dev**, a private preview or a local-only copy, download the public Aeris.exe once and point your shortcut to that file. Check the [release version](https://github.com/AerisBrowser/Aeris/releases/latest) first if your preview is newer. Public and preview builds use separate browsing profiles. Switching channels does not copy your bookmarks or history.
 
 ## Before you start
 
