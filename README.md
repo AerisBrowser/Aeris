@@ -1,4 +1,4 @@
-# Aeris 0.9.0.64 for Windows x64
+# Aeris 0.9.0.65 for Windows x64
 
 [Download Aeris.exe](https://github.com/AerisBrowser/Aeris/raw/refs/heads/pc-stable/Aeris.exe)
 
