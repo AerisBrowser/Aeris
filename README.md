@@ -2,17 +2,17 @@
 
 A minimalist browser for Windows x64 with horizontal tabs, custom wallpapers, a configurable toolbar and a sidebar that appears at the edge of your screen.
 
-## [Download Aeris.exe](https://github.com/AerisBrowser/Aeris/releases/latest/download/Aeris.exe)
+## [Download Aeris.exe](https://raw.githubusercontent.com/AerisBrowser/Aeris/pc-stable/Aeris.exe)
 
-**Free download** · [All releases and checksums](https://github.com/AerisBrowser/Aeris/releases)
+[Alternate download](https://github.com/AerisBrowser/Aeris/raw/refs/heads/pc-stable/Aeris.exe) · [Current Windows version](https://github.com/AerisBrowser/Aeris/tree/pc-stable)
 
 Save the executable somewhere you can keep it and open it to start browsing. You'll need the Microsoft Edge WebView2 Runtime and .NET Framework 4.8. No GitHub account is required.
 
 ## Updates
 
-Public Windows builds check GitHub Releases when you open Aeris. Keep using the same shortcut. Aeris verifies the update signature and version before it runs a newer build. If the check finishes while you're browsing, close Aeris and reopen it to use the update.
+PC stable builds check the pc-stable branch when you open Aeris. Keep using the same shortcut. Aeris verifies the update signature and version before it runs a newer build. If the check finishes while you're browsing, close Aeris and reopen it to use the update.
 
-If you have **Aeris Dev**, a private preview or a local-only copy, download the public Aeris.exe once and point your shortcut to that file. Check the [release version](https://github.com/AerisBrowser/Aeris/releases/latest) first if your preview is newer. Public and preview builds use separate browsing profiles. Switching channels does not copy your bookmarks or history.
+If you have **Aeris Dev** or a build from the older GitHub Releases channel, download the PC stable executable above once. Close Aeris, open the new file and update your shortcuts to use it. Preview builds use a separate browsing profile. Switching from preview does not copy bookmarks or history.
 
 ## Before you start
 
