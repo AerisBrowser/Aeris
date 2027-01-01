@@ -1,0 +1,4 @@
+*.exe binary
+*.sig binary
+*.txt -text
+*.xml -text
